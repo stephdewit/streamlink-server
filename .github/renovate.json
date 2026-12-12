@@ -1,4 +1,13 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"extends": ["config:recommended", ":semanticCommits", "docker:pinDigests"]
+	"extends": ["config:recommended", ":semanticCommits", "docker:pinDigests"],
+	"packageRules": [
+		{
+			"description": "Bump the image's Python minor or major on purpose: wait for approval in the Dependency Dashboard. Patches stay automatic.",
+			"matchDatasources": ["docker"],
+			"matchPackageNames": ["python"],
+			"matchUpdateTypes": ["major", "minor"],
+			"dependencyDashboardApproval": true
+		}
+	]
 }
