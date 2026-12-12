@@ -35,6 +35,22 @@ vlc http://localhost:8080/
 
 The server waits for a client to connect before fetching the stream.
 
+## Releases
+
+CI (`.github/workflows/ci.yaml`) builds and smoke tests the image on every push.
+On `main`, when `Dockerfile`, `requirements.txt` or `entrypoint.sh` changed
+since the last tag, it also publishes `stephdewit/streamlink-server` to Docker
+Hub and pushes the matching git tag. Renovate's updates release that way too.
+
+The version is Streamlink's (`requirements.txt`): a new Streamlink is released
+as `vX.Y.Z`, any other change to the image as `vX.Y.Z-1`, `vX.Y.Z-2`… The image
+is tagged with that version, with `X.Y.Z` (the latest build of that Streamlink)
+and with `latest`.
+
+Publishing needs a `DOCKERHUB_USERNAME` variable and a `DOCKERHUB_TOKEN`
+secret (a Docker Hub access token with write access) on the repository.
+`make build push` remains as a manual fallback.
+
 ## Notes
 
 - One container serves one stream. To serve another, start a second container on a different port (e.g. `-p 8081:8080`).
